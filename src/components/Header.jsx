@@ -26,8 +26,8 @@ export default function Header({ onSearch }) {
     <header
       className="flex items-center gap-4 px-6 py-4 border-b sticky top-0 z-10"
       style={{
-        background: 'var(--surface)',
-        borderColor: 'var(--border)',
+        background: '#fdfaf2',
+        borderColor: '#e0ddd6',
         backdropFilter: 'blur(12px)'
       }}
     >
@@ -51,7 +51,7 @@ export default function Header({ onSearch }) {
         animate={{ width: searchOpen ? 260 : 40 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
         className="relative flex items-center overflow-hidden rounded-xl border"
-        style={{ borderColor: searchOpen ? '#6c63ff' : 'var(--border)', background: 'var(--bg)' }}
+        style={{ borderColor: searchOpen ? '#1a1a1a' : 'var(--border-inner)', background: 'var(--surface)' }}
       >
         <button
           id="search-toggle"
@@ -151,7 +151,7 @@ export default function Header({ onSearch }) {
         whileHover={{ scale: 1.05 }}
         id="profile-avatar"
         className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white text-sm flex-shrink-0 cursor-pointer"
-        style={{ background: 'linear-gradient(135deg, #6c63ff, #a78bfa)' }}
+        style={{ background: '#1a1a1a' }}
       >
         {name.charAt(0).toUpperCase()}
       </motion.div>

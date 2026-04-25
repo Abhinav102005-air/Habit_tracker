@@ -20,7 +20,7 @@ function getDayCompletionRate(tables, dateStr) {
 
 function RateIndicator({ rate }) {
   if (rate < 0) return null;
-  const color = rate >= 75 ? '#16a34a' : rate >= 40 ? '#f59e0b' : '#ef4444';
+  const color = rate >= 75 ? '#66bb6a' : rate >= 40 ? '#ffc107' : '#ef5350';
   return (
     <div
       className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full"
@@ -42,8 +42,8 @@ export default function CalendarPanel() {
 
   return (
     <div
-      className="rounded-2xl p-5 h-fit"
-      style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+      className="w-full min-w-0 rounded-2xl p-4 md:p-6 h-fit"
+      style={{ background: '#fdfaf2', border: '1px solid #e0ddd6' }}
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
@@ -57,7 +57,7 @@ export default function CalendarPanel() {
             id="cal-prev"
             onClick={() => setCurrentMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}
             className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{ color: 'var(--text-secondary)', background: 'var(--bg)' }}
+            style={{ color: 'var(--text-secondary)', background: '#f0ede4' }}
           >
             <ChevronLeft size={14} />
           </motion.button>
@@ -67,7 +67,7 @@ export default function CalendarPanel() {
             id="cal-next"
             onClick={() => setCurrentMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}
             className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{ color: 'var(--text-secondary)', background: 'var(--bg)' }}
+            style={{ color: 'var(--text-secondary)', background: '#f0ede4' }}
           >
             <ChevronRight size={14} />
           </motion.button>
@@ -99,20 +99,22 @@ export default function CalendarPanel() {
               style={{
                 height: 32,
                 color: today
-                  ? 'white'
+                  ? '#ffffff'
                   : inMonth
                     ? 'var(--text)'
                     : 'var(--text-muted)',
                 background: today
-                  ? 'linear-gradient(135deg, #6c63ff, #a78bfa)'
+                  ? '#1a1a1a'
                   : inMonth && rate >= 0
                     ? rate >= 75
-                      ? 'rgba(22,163,74,0.1)'
+                      ? 'rgba(102,187,106,0.18)'
                       : rate >= 40
-                        ? 'rgba(245,158,11,0.1)'
-                        : 'rgba(239,68,68,0.08)'
+                        ? 'rgba(255,193,7,0.18)'
+                        : 'rgba(239,83,80,0.08)'
                     : 'transparent',
-                opacity: inMonth ? 1 : 0.35
+                opacity: inMonth ? 1 : 0.35,
+                fontWeight: today ? 700 : 500,
+                borderRadius: '8px'
               }}
             >
               {format(day, 'd')}

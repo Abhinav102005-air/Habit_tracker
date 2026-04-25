@@ -64,9 +64,9 @@ export default function HabitTable({ table }) {
   };
 
   return (
-    <div className="rounded-2xl overflow-hidden border" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
+    <div className="w-full rounded-2xl overflow-hidden border flex flex-col min-w-0" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
       {/* Table Scroll Container */}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto w-full">
         <table style={{ minWidth: `${Math.max(600, 160 + columns.length * 52)}px`, width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border)' }}>

@@ -1,67 +1,111 @@
 @import "tailwindcss";
 
-/* ===== DESIGN TOKENS ===== */
+/* ========================================
+   DESIGN TOKENS — CREAM / PASTEL THEME
+======================================== */
 :root {
   /* Sidebar */
-  --sidebar-bg: #1a1d27;
-  --sidebar-hover: #262937;
-  --sidebar-active: #6c63ff;
+  --sidebar-bg: #111111;
+  --sidebar-hover: rgba(255,255,255,0.06);
+  --sidebar-active: rgba(255,255,255,0.10);
 
-  /* Accent */
-  --accent: #6c63ff;
-  --accent-light: #8b83ff;
-  --accent-glow: rgba(108, 99, 255, 0.25);
+  /* Accent (kept minimal — black is dominant) */
+  --accent: #1a1a1a;
+  --accent-light: #444444;
+  --accent-glow: rgba(0, 0, 0, 0.10);
 
-  /* Pastel cards */
-  --card-yellow: #FEF9C3;
-  --card-pink: #FCE7F3;
-  --card-green: #DCFCE7;
-  --card-blue: #DBEAFE;
+  /* ---- Pastel Card Colors (SOLID, no gradient, slightly richer) ---- */
+  /* Soft Pink */
+  --card-pink:   #f5b8d0;
+  --card-pink-text: #111111;
+  --card-pink-sub:  #444444;
 
-  /* Neutrals */
-  --bg: #f8f9fc;
-  --surface: #ffffff;
-  --border: #e5e7eb;
-  --text: #1f2937;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
+  /* Warm Yellow */
+  --card-yellow: #f5d97a;
+  --card-yellow-text: #111111;
+  --card-yellow-sub:  #444444;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 24px rgba(0,0,0,0.06);
-  --shadow-lg: 0 12px 48px rgba(0,0,0,0.08);
+  /* Muted Green */
+  --card-green:  #a8d5aa;
+  --card-green-text: #111111;
+  --card-green-sub:  #444444;
 
-  /* Radius */
-  --radius: 1rem;
+  /* Light Powder Blue */
+  --card-blue:   #a8ccee;
+  --card-blue-text: #111111;
+  --card-blue-sub:  #444444;
+
+  /* ---- Backgrounds & Surfaces ---- */
+  --bg: #ede8d8;           /* slightly darker warm cream */
+  --surface: #f5f0e1;      /* card surfaces */
+  --surface-raised: #ede8d8;
+  --border: #1a1a1a;       /* black border for main container */
+  --border-inner: #c8c4bb; /* visible soft border for inner cards */
+  --border-soft: rgba(0,0,0,0.09);
+
+  /* ---- Typography ---- */
+  --text: #111111;            /* near-black */
+  --text-secondary: #555555;  /* muted gray */
+  --text-muted: #888888;      /* lighter gray */
+
+  /* ---- Shadows (soft, warm) ---- */
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.07);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.09);
+
+  /* ---- Radius ---- */
   --radius-sm: 0.5rem;
-  --radius-lg: 1.5rem;
+  --radius: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
 }
 
-/* ===== DARK MODE ===== */
+/* ========================================
+   DARK MODE (unchanged deep dark)
+======================================== */
 .dark {
-  --bg: #0f1117;
-  --surface: #1a1d27;
-  --border: #2a2d3a;
+  --bg: #0d0f18;
+  --surface: #13151f;
+  --surface-raised: #191c2a;
+  --border: #252837;
+  --border-inner: #252837;
+  --border-soft: rgba(255,255,255,0.05);
+
   --text: #f1f5f9;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
 
   --card-yellow: #422006;
-  --card-pink: #4a0d29;
-  --card-green: #052e16;
-  --card-blue: #0c1d3d;
+  --card-yellow-text: #fef3c7;
+  --card-yellow-sub: #fde68a;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
-  --shadow-md: 0 4px 24px rgba(0,0,0,0.4);
-  --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+  --card-pink: #4a0d29;
+  --card-pink-text: #fce7f3;
+  --card-pink-sub: #f9a8d4;
+
+  --card-green: #052e16;
+  --card-green-text: #dcfce7;
+  --card-green-sub: #86efac;
+
+  --card-blue: #0c1d3d;
+  --card-blue-text: #dbeafe;
+  --card-blue-sub: #93c5fd;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
 }
 
-/* ===== BASE ===== */
-* {
+/* ========================================
+   BASE RESET
+======================================== */
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -70,91 +114,111 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background 0.3s ease, color 0.3s ease;
+  line-height: 1.5;
 }
 
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* ========================================
+   SCROLLBAR
+======================================== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--text-muted);
-  border-radius: 3px;
+  background: var(--border-inner);
+  border-radius: 99px;
+  transition: background 0.2s;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
-}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-/* ===== ANIMATIONS ===== */
+/* ========================================
+   ANIMATIONS
+======================================== */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0);     }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
-  50% { box-shadow: 0 0 0 8px transparent; }
-}
+.animate-fade-in  { animation: fadeIn  0.4s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.35s ease-out both; }
 
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out;
-}
-
-/* ===== UTILITIES ===== */
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.dark .glass {
-  background: rgba(26, 29, 39, 0.7);
-}
-
+/* ========================================
+   BASE CARD STYLE
+======================================== */
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-inner);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
 }
-
 .card:hover {
   box-shadow: var(--shadow-md);
 }
 
-/* checkbox custom */
+/* ========================================
+   PASTEL CARD COLOR VARIANTS
+======================================== */
+.card-pink   { background: var(--card-pink);   }
+.card-yellow { background: var(--card-yellow); }
+.card-green  { background: var(--card-green);  }
+.card-blue   { background: var(--card-blue);   }
+
+/* ========================================
+   GLASS
+======================================== */
+.glass {
+  background: rgba(253,250,242,0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.dark .glass {
+  background: rgba(19,21,31,0.72);
+}
+
+/* ========================================
+   HABIT CHECKBOX
+======================================== */
 .habit-checkbox {
   appearance: none;
   width: 22px;
   height: 22px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--border-inner);
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
   position: relative;
+  flex-shrink: 0;
+  background: var(--surface);
 }
-
 .habit-checkbox:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--text);
+  border-color: var(--text);
 }
-
 .habit-checkbox:checked::after {
   content: '✓';
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: white;
+  color: var(--bg);
   font-size: 12px;
   font-weight: 700;
 }
-
 .habit-checkbox:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
+  border-color: var(--text-secondary);
+}
+
+/* ========================================
+   FOCUS RING
+======================================== */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }

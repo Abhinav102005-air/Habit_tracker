@@ -28,7 +28,7 @@ export default function TodayPanel() {
 
   return (
     <div
-      className="rounded-2xl p-5"
+      className="w-full min-w-0 rounded-2xl p-4 md:p-6"
       style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
     >
       <div className="flex items-center justify-between mb-4">

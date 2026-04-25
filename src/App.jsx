@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { HabitProvider } from './context/HabitContext';
+import { EventProvider } from './context/EventContext';
 
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -24,15 +25,33 @@ function ProtectedLayout() {
 
   return (
     <HabitProvider>
-      <div style={{ display: 'flex', minHeight: '100vh' }}>
-        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
-          <Header />
-          <main style={{ flex: 1, overflowY: 'auto' }}>
-            <Outlet />
-          </main>
+      <EventProvider>
+        <div style={{
+          minHeight: '100vh',
+          background: '#ede8d8',
+          padding: '16px',
+          display: 'flex',
+          alignItems: 'stretch',
+        }}>
+          <div style={{
+            flex: 1,
+            display: 'flex',
+            border: '2px solid #1a1a1a',
+            borderRadius: '20px',
+            overflow: 'hidden',
+            background: '#f5f0e1',
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)',
+          }}>
+            <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
+              <Header />
+              <main style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', minWidth: 0, background: '#ede8d8' }}>
+                <Outlet />
+              </main>
+            </div>
+          </div>
         </div>
-      </div>
+      </EventProvider>
     </HabitProvider>
   );
 }

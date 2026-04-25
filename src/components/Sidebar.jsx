@@ -40,24 +40,32 @@ export default function Sidebar({ collapsed, setCollapsed }) {
       initial={false}
       animate={{ width: collapsed ? 72 : 240 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      style={{ background: '#1a1d27', minHeight: '100vh', flexShrink: 0 }}
-      className="flex flex-col overflow-hidden relative z-20 shadow-xl"
+      className="flex flex-col overflow-hidden relative z-20"
+      style={{
+        background: '#111111',
+        minHeight: '100vh',
+        flexShrink: 0,
+        boxShadow: '4px 0 24px rgba(0,0,0,0.22)'
+      }}
     >
       {/* Logo */}
-      <div className="flex items-center gap-3 px-4 py-5 border-b border-white/10">
+      <div
+        className="flex items-center gap-3 px-4 py-5"
+        style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}
+      >
         <motion.div
-          whileHover={{ rotate: 15 }}
+          whileHover={{ rotate: 15, scale: 1.08 }}
+          transition={{ type: 'spring', stiffness: 300 }}
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: 'linear-gradient(135deg, #6c63ff, #a78bfa)' }}
+          style={{ background: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.25)' }}
         >
-          <Zap size={18} color="white" fill="white" />
+          <Zap size={18} color="#111111" fill="#111111" />
         </motion.div>
         {!collapsed && (
           <motion.span
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
-            className="font-bold text-white text-lg tracking-tight"
+            className="font-extrabold text-white text-lg tracking-tight"
           >
             HabitFlow
           </motion.span>
@@ -65,55 +73,77 @@ export default function Sidebar({ collapsed, setCollapsed }) {
         <button
           id="sidebar-toggle"
           onClick={() => setCollapsed(!collapsed)}
-          className="ml-auto text-white/40 hover:text-white transition-colors flex-shrink-0"
+          className="ml-auto flex-shrink-0 transition-all duration-200 rounded-lg p-1"
+          style={{ color: 'rgba(255,255,255,0.3)' }}
+          onMouseEnter={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
+          onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.3)'}
         >
-          <motion.div animate={{ rotate: collapsed ? 0 : 180 }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <motion.div animate={{ rotate: collapsed ? 0 : 180 }} transition={{ duration: 0.3 }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </motion.div>
         </button>
       </div>
 
+      {/* Section label */}
+      {!collapsed && (
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="px-5 pt-5 pb-1 text-xs font-bold uppercase tracking-widest"
+          style={{ color: 'rgba(255,255,255,0.2)' }}
+        >
+          Menu
+        </motion.p>
+      )}
+
       {/* Nav Items */}
-      <nav className="flex-1 py-4 px-2 flex flex-col gap-1">
+      <nav className="flex-1 py-2 px-2.5 flex flex-col gap-0.5">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink key={to} to={to} id={`nav-${label.toLowerCase().replace(' ', '-')}`}>
             {({ isActive }) => (
               <motion.div
-                whileHover={{ x: 3 }}
+                whileHover={{ x: 2 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-200 relative"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-200 relative group"
                 style={{
-                  background: isActive ? 'rgba(108,99,255,0.2)' : 'transparent',
-                  color: isActive ? '#a78bfa' : 'rgba(255,255,255,0.5)',
+                  background: isActive
+                    ? 'rgba(255,255,255,0.10)'
+                    : 'transparent',
+                  color: isActive ? '#ffffff' : 'rgba(255,255,255,0.45)',
+                  borderLeft: isActive ? '3px solid #ffffff' : '3px solid transparent'
                 }}
                 onMouseEnter={e => {
-                  if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
-                  if (!isActive) e.currentTarget.style.color = 'rgba(255,255,255,0.8)';
+                  if (!isActive) {
+                    e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.85)';
+                  }
                 }}
                 onMouseLeave={e => {
-                  if (!isActive) e.currentTarget.style.background = 'transparent';
-                  if (!isActive) e.currentTarget.style.color = 'rgba(255,255,255,0.5)';
+                  if (!isActive) {
+                    e.currentTarget.style.background = 'transparent';
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.45)';
+                  }
                 }}
               >
-                {isActive && (
-                  <motion.div
-                    layoutId="active-indicator"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full"
-                    style={{ background: '#6c63ff' }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <Icon size={20} className="flex-shrink-0" />
+                <Icon size={19} className="flex-shrink-0" />
                 {!collapsed && (
                   <motion.span
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-sm font-medium whitespace-nowrap"
+                    className="text-sm font-semibold whitespace-nowrap"
                   >
                     {label}
                   </motion.span>
+                )}
+                {isActive && !collapsed && (
+                  <motion.div
+                    layoutId="active-pill"
+                    className="ml-auto w-1.5 h-1.5 rounded-full flex-shrink-0"
+                    style={{ background: '#ffffff' }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  />
                 )}
               </motion.div>
             )}
@@ -121,27 +151,27 @@ export default function Sidebar({ collapsed, setCollapsed }) {
         ))}
       </nav>
 
-      {/* Logout */}
-      <div className="px-2 py-4 border-t border-white/10">
+      {/* User / Logout footer */}
+      <div className="px-2.5 py-4" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
         <motion.button
           id="logout-btn"
-          whileHover={{ x: 3 }}
+          whileHover={{ x: 2 }}
           whileTap={{ scale: 0.97 }}
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors duration-200"
-          style={{ color: 'rgba(255,255,255,0.4)' }}
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200"
+          style={{ color: 'rgba(255,255,255,0.35)' }}
           onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(239,68,68,0.1)';
-            e.currentTarget.style.color = '#f87171';
+            e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+            e.currentTarget.style.color = 'rgba(255,255,255,0.9)';
           }}
           onMouseLeave={e => {
             e.currentTarget.style.background = 'transparent';
-            e.currentTarget.style.color = 'rgba(255,255,255,0.4)';
+            e.currentTarget.style.color = 'rgba(255,255,255,0.35)';
           }}
         >
-          <LogOut size={20} className="flex-shrink-0" />
+          <LogOut size={19} className="flex-shrink-0" />
           {!collapsed && (
-            <span className="text-sm font-medium">Logout</span>
+            <span className="text-sm font-semibold">Logout</span>
           )}
         </motion.button>
       </div>

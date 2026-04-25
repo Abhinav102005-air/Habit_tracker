@@ -38,14 +38,14 @@ export default function Signup() {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         className="hidden lg:flex flex-col justify-between p-12 w-1/2 relative overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #1a1d27 0%, #2d2f47 100%)' }}
+        style={{ background: '#111111' }}
       >
-        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full opacity-10" style={{ background: '#6c63ff' }} />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full opacity-10" style={{ background: '#a78bfa' }} />
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full opacity-5" style={{ background: '#ffffff' }} />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full opacity-5" style={{ background: '#ffffff' }} />
 
         <div className="flex items-center gap-3 relative z-10">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #6c63ff, #a78bfa)' }}>
-            <Zap size={20} color="white" fill="white" />
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#ffffff' }}>
+            <Zap size={20} color="#111111" fill="#111111" />
           </div>
           <span className="text-xl font-bold text-white">HabitFlow</span>
         </div>
@@ -79,7 +79,7 @@ export default function Signup() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'var(--text-muted)' }}>Full Name</label>
-              <div className="flex items-center gap-3 rounded-xl border px-4 py-3" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+              <div className="flex items-center gap-3 rounded-xl border px-4 py-3" style={{ borderColor: '#e0ddd6', background: '#fdfaf2' }}>
                 <User size={16} color="var(--text-muted)" />
                 <input id="signup-name" type="text" placeholder="John Doe" value={name} onChange={e => setName(e.target.value)} className="flex-1 bg-transparent text-sm outline-none" style={{ color: 'var(--text)' }} />
               </div>
@@ -87,7 +87,7 @@ export default function Signup() {
 
             <div>
               <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'var(--text-muted)' }}>Email</label>
-              <div className="flex items-center gap-3 rounded-xl border px-4 py-3" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+              <div className="flex items-center gap-3 rounded-xl border px-4 py-3" style={{ borderColor: '#e0ddd6', background: '#fdfaf2' }}>
                 <Mail size={16} color="var(--text-muted)" />
                 <input id="signup-email" type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} className="flex-1 bg-transparent text-sm outline-none" style={{ color: 'var(--text)' }} />
               </div>
@@ -95,7 +95,7 @@ export default function Signup() {
 
             <div>
               <label className="text-xs font-semibold uppercase tracking-wider mb-2 block" style={{ color: 'var(--text-muted)' }}>Password</label>
-              <div className="flex items-center gap-3 rounded-xl border px-4 py-3" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+              <div className="flex items-center gap-3 rounded-xl border px-4 py-3" style={{ borderColor: '#e0ddd6', background: '#fdfaf2' }}>
                 <Lock size={16} color="var(--text-muted)" />
                 <input id="signup-password" type={showPass ? 'text' : 'password'} placeholder="Min. 6 characters" value={password} onChange={e => setPassword(e.target.value)} className="flex-1 bg-transparent text-sm outline-none" style={{ color: 'var(--text)' }} />
                 <button type="button" onClick={() => setShowPass(!showPass)}>
@@ -111,7 +111,7 @@ export default function Signup() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="w-full py-3.5 rounded-xl text-white font-semibold text-sm mt-2"
-              style={{ background: 'linear-gradient(135deg, #6c63ff, #a78bfa)', opacity: loading ? 0.7 : 1 }}
+              style={{ background: '#1a1a1a', opacity: loading ? 0.7 : 1 }}
             >
               {loading ? 'Creating account...' : 'Create Account'}
             </motion.button>
@@ -119,7 +119,7 @@ export default function Signup() {
 
           <p className="text-center text-sm mt-6" style={{ color: 'var(--text-secondary)' }}>
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold" style={{ color: '#6c63ff' }}>Sign in</Link>
+            <Link to="/login" className="font-semibold" style={{ color: '#1a1a1a' }}>Sign in</Link>
           </p>
         </motion.div>
       </div>
